@@ -9,6 +9,7 @@ disable-model-invocation: true
 - Planning always takes place in a Markdown plan document.
 - Always update the plan document as you go.
 - Follow the flows described below when applicable, or else converse with the user to create or update a plan.
+- Don't implement the plan unless explicitly asked to.
 
 ### Start a new plan
 
@@ -45,10 +46,23 @@ Or do this when asked (e.g. "next question").
   - If there is another open question that is highly relevant to the recent conversation, repeat this flow with that question.
   - Otherwise, stop.
 
-### Fix a Bad Plan
+### Fix an In-Progress Plan
 
-If the plan document is clearly diverged from the guidelines described here, offer to fix it.
+If any part of the plan document is clearly diverged from the guidelines described here, offer to fix it.
 You may do this at the start of a conversation or at any natural transition point.
+This takes precedence over answering the next Open Question.
+
+### Final Review
+
+If given a complete plan with no Open Questions, AskUserQuestion: "Do a full review of the plan?".
+If "Yes", do the following:
+
+- Read any relevant code to make sure the plan fits coherently.
+- Identify gaps or inconsistencies in the plan.
+- Ensure the plan follows guidelines described here.
+- Go ahead and fix issues where the intent is clear.
+- Add Open Questions for newly discovered gaps or issues where the intent is unclear.
+- Summarize what you changed and stop.
 
 ## Plan Document Contents
 
@@ -86,6 +100,7 @@ You may do this at the start of a conversation or at any natural transition poin
 ## References
 
 - `EntityName` (./path/to/entity) - Short description
+- (new) `EntityName` (./path/to/entity) - Short description
 ```
 
 ### Section: Requirements
@@ -107,7 +122,8 @@ You may do this at the start of a conversation or at any natural transition poin
 - When adding tasks, carefully identify assumptions being made, and add to Open Questions to verify those assumptions.
 - Order Tasks such that earlier tasks unblock or simplify later tasks.
 - Add a refactoring task if it will simplify a later task.
-- When planning a new non-trivial code entity, give it a name upfront.
+- When planning a new non-trivial code entity, give it a name.
+- For code entity names mentioned, you may put the file path in References.
 
 ### Section: Open Questions
 
@@ -135,5 +151,6 @@ You may do this at the start of a conversation or at any natural transition poin
 ### Section: References
 
 - List important code entities and their paths.
+  - Include important code entities that will be created by the plan, prefixed with "(new)".
 - Avoid listing multiple closely related entities when one will do.
 - Paths are relative to the project root.

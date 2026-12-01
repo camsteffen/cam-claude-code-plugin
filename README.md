@@ -98,7 +98,7 @@ After creating the initial draft, you should refine the plan by working through 
 
 **But of course, the skill can do most of that for you. See "Interview style" below!**
 
-### Interview style
+#### Interview style
 
 The skill includes instructions for conducting an "interview style" workflow to iterate on the plan,
 resolving the "Open Questions" one at a time.
@@ -160,6 +160,20 @@ and the skill will ensure that any decided changes to the plan are reflected in 
 ```
 /cam:plan @my-plan.md The Reset button should be disabled when the form is empty.
 ```
+
+### Final Review
+
+After all Open Questions are resolved, you should ask for a final review of the plan.
+The skill will offer to do a review if you simply start it with a completed plan document.
+
+```
+claude "/cam:plan @my-plan.md"
+```
+
+It is recommended that you do this step in a new session so that the agent has "fresh eyes" and is not biased by prior conversation.
+
+Up until this step, while iterating through Open Questions, the agent will have been more narrowly focused on specific parts of the plan.
+This step allows the agent to take a step back, (re-)read any relevant code, and make sure the plan is coherent as a whole.
 
 ## I have a plan. Now what?
 
